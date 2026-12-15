@@ -58,7 +58,8 @@ export function Header() {
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
-    panelRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    // El foco va al panel y no a "Mujer": así el celular no le dibuja un recuadro al primer link.
+    panelRef.current?.focus({ preventScroll: true });
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
@@ -134,6 +135,7 @@ export function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Menú"
+            tabIndex={-1}
             data-lenis-prevent
           >
             <div className="menu-panel__head">

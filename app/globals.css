@@ -200,6 +200,7 @@ a { color: inherit; }
   transform: translate3d(-100%, 0, 0); transition: transform 300ms var(--ease-drawer);
 }
 .menu-panel[data-open="true"] .menu-panel__sheet { transform: none; }
+.menu-panel__sheet:focus { outline: none; }
 .menu-panel__head {
   display: flex; align-items: center; justify-content: space-between; flex: none;
   height: var(--header-h); padding-inline: var(--gutter) max(8px, calc(var(--gutter) - 12px));
