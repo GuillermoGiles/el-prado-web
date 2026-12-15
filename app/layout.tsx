@@ -24,7 +24,7 @@ const sans = Source_Sans_3({
   display: "swap",
 });
 
-const TITLE = "El Prado – Tienda de ropa en Ranchos";
+const TITLE = "El Prado | Tienda de ropa en Ranchos";
 const DESCRIPTION =
   "El Prado – Tienda de ropa en Ranchos desde 1999. Ropa de mujer y de hombre, de campo y de ciudad, calzado, sombreros, mates y platería criolla. Consultá por WhatsApp.";
 
