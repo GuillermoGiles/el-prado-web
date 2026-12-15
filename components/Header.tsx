@@ -98,22 +98,53 @@ export function Header() {
           </div>
         </div>
 
-        <div id="menu-mobile" ref={panelRef} className="menu-panel" data-open={open} inert={!open}>
-          <nav aria-label="Menú" className="menu-panel__nav">
-            {LINKS.map((l) => (
-              <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
-                {l.label}
+        <div id="menu-mobile" className="menu-panel" data-open={open} inert={!open}>
+          {/* Tocar fuera del panel lo cierra, como en cualquier menú lateral */}
+          <button
+            type="button"
+            className="menu-panel__backdrop"
+            aria-label="Cerrar menú"
+            tabIndex={-1}
+            onClick={() => setOpen(false)}
+          />
+          <div
+            ref={panelRef}
+            className="menu-panel__sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menú"
+            data-lenis-prevent
+          >
+            <div className="menu-panel__head">
+              <span className="menu-panel__title">Menú</span>
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label="Cerrar menú"
+                onClick={() => {
+                  setOpen(false);
+                  toggleRef.current?.focus();
+                }}
+              >
+                <CloseIcon />
+              </button>
+            </div>
+            <nav aria-label="Menú" className="menu-panel__nav">
+              {LINKS.map((l) => (
+                <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+                  {l.label}
+                </a>
+              ))}
+              <a href={waLink()} className="btn btn-accent menu-panel__cta" target="_blank" rel="noopener" onClick={() => setOpen(false)}>
+                <WhatsAppIcon />
+                Consultá por WhatsApp
               </a>
-            ))}
-            <a href={waLink()} className="btn btn-accent menu-panel__cta" target="_blank" rel="noopener" onClick={() => setOpen(false)}>
-              <WhatsAppIcon />
-              Consultá por WhatsApp
-            </a>
-            <a href={MAPS_URL} className="btn btn-outline" target="_blank" rel="noopener" onClick={() => setOpen(false)}>
-              <PinIcon />
-              Cómo llegar
-            </a>
-          </nav>
+              <a href={MAPS_URL} className="btn btn-outline" target="_blank" rel="noopener" onClick={() => setOpen(false)}>
+                <PinIcon />
+                Cómo llegar
+              </a>
+            </nav>
+          </div>
         </div>
       </header>
     </>
