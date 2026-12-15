@@ -151,6 +151,25 @@ a { color: inherit; }
 @media (hover: hover) and (pointer: fine) { .site-header__nav a:hover { background-size: 100% 2px; } }
 .site-header__logo { justify-self: center; display: flex; color: var(--ink); padding: 6px; }
 .site-header__logo-svg { height: 42px; width: auto; }
+/* Logo animado: al bajar, el cartel se cierra en un cuadrado con la P al centro (ver HeaderLogo) */
+.site-header__logo-svg { transition: color 400ms var(--ease-out); }
+.site-header__logo-svg[data-compact="true"] { color: var(--mostaza); }
+.site-header__logo-svg :is(.hl-top, .hl-bottom, .hl-left, .hl-right, .hl-el, .hl-p, .hl-rado, .hl-year) {
+  transform-box: view-box;
+  transition: transform 560ms var(--ease-in-out), opacity 320ms var(--ease-out);
+}
+.site-header__logo-svg :is(.hl-top, .hl-bottom) { transform-origin: 440px 260px; }
+.site-header__logo-svg .hl-p { transform-origin: 360.5px 245.1px; }
+.site-header__logo-svg[data-compact="true"] :is(.hl-top, .hl-bottom) { transform: scaleX(0.4545); }
+.site-header__logo-svg[data-compact="true"] .hl-left { transform: translateX(180px); }
+.site-header__logo-svg[data-compact="true"] .hl-right { transform: translateX(-180px); }
+.site-header__logo-svg[data-compact="true"] .hl-p { transform: translate(79.5px, 14.9px) scale(2.3); }
+.site-header__logo-svg[data-compact="true"] .hl-el { transform: translateX(150px); opacity: 0; }
+.site-header__logo-svg[data-compact="true"] .hl-rado { transform: translateX(-170px); opacity: 0; }
+.site-header__logo-svg[data-compact="true"] .hl-year { transform: translateY(-24px); opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .site-header__logo-svg :is(.hl-top, .hl-bottom, .hl-left, .hl-right, .hl-el, .hl-p, .hl-rado, .hl-year) { transition: opacity 200ms linear; }
+}
 .site-header__tools { justify-self: end; display: flex; gap: 2px; }
 .hide-mobile { display: none; }
 @media (min-width: 1024px) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Logo } from "./Logo";
+import { HeaderLogo } from "./Logo";
 import { CloseIcon, InstagramIcon, MenuIcon, PinIcon, WhatsAppIcon } from "./Icons";
 import { INSTAGRAM_URL, MAPS_URL, waLink } from "@/lib/site";
 
@@ -24,8 +24,29 @@ const ANNOUNCEMENTS = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+
+  // Al bajar, el logo se achica a la P; vuelve al cartel completo cerca de arriba.
+  // Dos umbrales distintos para que no titile justo en el límite.
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      setCompact((c) => (c ? y > 24 : y > 96));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -82,7 +103,7 @@ export function Header() {
           </nav>
 
           <a href="#inicio" className="site-header__logo" aria-label="El Prado, volver al inicio">
-            <Logo className="site-header__logo-svg" title="El Prado" />
+            <HeaderLogo className="site-header__logo-svg" title="El Prado" compact={compact} />
           </a>
 
           <div className="site-header__tools">
