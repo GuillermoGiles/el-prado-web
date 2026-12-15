@@ -43,8 +43,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
   formatDetection: { telephone: false },
-  // La pestaña usa el .ico chico (16/32 px). Google usa el de 192 px: fondo marrón hasta el borde,
-  // con el logo achicado para que entre entero en el círculo y no aparezca blanco alrededor.
+  // La pestaña usa el .ico chico (16/32 px). Google usa el de 192 px, que recorta en círculo:
+  // por eso lleva un anillo redondo con la P al centro y fondo marrón hasta el borde.
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32", type: "image/x-icon" },
